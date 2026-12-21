@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>過去の予測結果 | 八甲田ロープウェー 運休予測（非公式）</title>
+<style>
+:root { --bg:#ffffff; --fg:#191919; --sub:#666666; --line:#e4e4e4; --accent:#257de0; --card:#f6f7f9; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#191919; --fg:#efefef; --sub:#9c9c9c; --line:#333333; --accent:#338ced; --card:#222428; } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif }
+main { max-width:760px; margin:0 auto; padding:20px 16px 48px }
+h1 { font-size:1.3rem; margin:.2em 0 }
+h3 { font-size:1rem; margin:2em 0 .5em }
+a { color:var(--accent) }
+.small { font-size:.8rem; color:var(--sub) }
+.muted { color:var(--sub) }
+.hero { text-align:center; padding:8vh 0 4vh }
+.traj-box { margin:0 0 6vh }
+.traj { fill:none; stroke:var(--accent); stroke-width:2 }
+.hero .date { font-size:1.2rem; margin:0; color:var(--sub) }
+.hero .num { font-size:5rem; font-weight:700; line-height:1.1; margin:.1em 0; font-variant-numeric:tabular-nums }
+.hero .verdict { font-size:1.4rem; margin:.2em 0 }
+.hero .mark { font-size:1.6rem; margin-right:.3em }
+footer { text-align:center }
+svg { width:100%; height:auto; display:block }
+.grid { stroke:var(--line); stroke-width:1 } .grid.mid { stroke-dasharray:4 4; stroke:var(--sub) }
+.axis { fill:var(--sub); font-size:11px }
+.dot-sus { fill:var(--accent); stroke:var(--bg); stroke-width:2 }
+.dot-op { fill:var(--bg); stroke:var(--accent); stroke-width:2 }
+.dot-na { fill:var(--bg); stroke:var(--sub); stroke-width:2; stroke-dasharray:2 2 }
+.hit { fill:transparent }
+.key { font-size:.8rem; color:var(--sub); display:flex; gap:16px; flex-wrap:wrap; margin:.3em 0 0 }
+.key i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:-1px; border:2px solid var(--accent) }
+.key .k-sus { background:var(--accent) } .key .k-na { border-color:var(--sub); border-style:dashed }
+#tip { position:fixed; pointer-events:none; background:var(--fg); color:var(--bg); font-size:.8rem; padding:4px 8px; border-radius:6px; display:none }
+table { width:100%; border-collapse:collapse; font-size:.9rem; font-variant-numeric:tabular-nums }
+th, td { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left }
+th { color:var(--sub); font-weight:600; font-size:.8rem }
+td.r, th.r { text-align:right } td.c, th.c { text-align:center }
+td.sus { font-weight:600 }
+</style>
+</head>
+<body>
+<main>
+<p class="small"><a href="./">← 今日の予測</a></p>
+<h1>過去の予測結果</h1>
+
+<h3>前日19時の予測と朝の結果（直近）</h3>
+<svg viewBox="0 0 720 220" role="img" aria-label="前日19時の運休確率と朝の結果（直近6日）"><line x1="44" x2="708" y1="186.0" y2="186.0" class="grid"/><text x="38" y="190.0" class="axis" text-anchor="end">0%</text><line x1="44" x2="708" y1="99.0" y2="99.0" class="grid mid"/><text x="38" y="103.0" class="axis" text-anchor="end">50%</text><line x1="44" x2="708" y1="12.0" y2="12.0" class="grid"/><text x="38" y="16.0" class="axis" text-anchor="end">100%</text><text x="99.3" y="210" class="axis" text-anchor="middle">12/16</text><text x="210.0" y="210" class="axis" text-anchor="middle">12/17</text><text x="320.7" y="210" class="axis" text-anchor="middle">12/18</text><text x="431.3" y="210" class="axis" text-anchor="middle">12/19</text><text x="542.0" y="210" class="axis" text-anchor="middle">12/20</text><text x="652.7" y="210" class="axis" text-anchor="middle">12/21</text><circle cx="99.3" cy="185.9" r="5" class="dot-op" data-tip="2026-12-16：前日19時の予測 0% → 朝は運行"/><circle cx="99.3" cy="185.9" r="12" class="hit" data-tip="2026-12-16：前日19時の予測 0% → 朝は運行"/><circle cx="210.0" cy="163.9" r="5" class="dot-op" data-tip="2026-12-17：前日19時の予測 13% → 朝は運行"/><circle cx="210.0" cy="163.9" r="12" class="hit" data-tip="2026-12-17：前日19時の予測 13% → 朝は運行"/><circle cx="320.7" cy="12.1" r="5" class="dot-sus" data-tip="2026-12-18：前日19時の予測 100% → 朝は運休"/><circle cx="320.7" cy="12.1" r="12" class="hit" data-tip="2026-12-18：前日19時の予測 100% → 朝は運休"/><circle cx="431.3" cy="14.2" r="5" class="dot-sus" data-tip="2026-12-19：前日19時の予測 99% → 朝は運休"/><circle cx="431.3" cy="14.2" r="12" class="hit" data-tip="2026-12-19：前日19時の予測 99% → 朝は運休"/><circle cx="542.0" cy="32.2" r="5" class="dot-sus" data-tip="2026-12-20：前日19時の予測 88% → 朝は運休"/><circle cx="542.0" cy="32.2" r="12" class="hit" data-tip="2026-12-20：前日19時の予測 88% → 朝は運休"/><circle cx="652.7" cy="184.7" r="5" class="dot-op" data-tip="2026-12-21：前日19時の予測 1% → 朝は運行"/><circle cx="652.7" cy="184.7" r="12" class="hit" data-tip="2026-12-21：前日19時の予測 1% → 朝は運行"/></svg>
+<div class="key"><span><i class="k-sus"></i>朝は運休</span><span><i></i>朝は運行</span><span><i class="k-na"></i>結果待ち・判定対象外</span><span>点線＝50%</span></div>
+
+<h3>成績</h3>
+<p class="small">前日19時の予測: 6日中 6日正解（100%）・運休のあった3日のうち予測できたのは3日・運休を予測して実際は運行した日 0日<br>参考・当日7時の予測: 7日中 7日正解（100%）・運休のあった3日のうち予測できたのは3日・運休を予測して実際は運行した日 0日</p>
+
+<h3>答え合わせ</h3>
+<table>
+<thead><tr><th>日付</th><th class="r">前日19時の予測</th><th>朝の結果</th><th>その日の運行</th><th class="c">判定</th><th class="r">当日7時（参考）</th></tr></thead>
+<tbody>
+<tr><td>2026-12-21（月）</td><td class="r">1%</td><td class="">朝は運行</td><td>遅れて運行開始（10:30に運行を確認）</td><td class="c">当たり</td><td class="r muted">1%</td></tr>
+<tr><td>2026-12-20（日）</td><td class="r">88%</td><td class="sus">朝は運休</td><td>終日運休</td><td class="c">当たり</td><td class="r muted">89%</td></tr>
+<tr><td>2026-12-19（土）</td><td class="r">99%</td><td class="sus">朝は運休</td><td>終日運休</td><td class="c">当たり</td><td class="r muted">99%</td></tr>
+<tr><td>2026-12-18（金）</td><td class="r">100%</td><td class="sus">朝は運休</td><td>終日運休</td><td class="c">当たり</td><td class="r muted">100%</td></tr>
+<tr><td>2026-12-17（木）</td><td class="r">13%</td><td class="">朝は運行</td><td>途中から運休（15:00の便まで）</td><td class="c">当たり</td><td class="r muted">6%</td></tr>
+<tr><td>2026-12-16（水）</td><td class="r">0%</td><td class="">朝は運行</td><td>終日運行</td><td class="c">当たり</td><td class="r muted">0%</td></tr>
+<tr><td>2026-12-15（火）</td><td class="r">–</td><td class="">朝は運行</td><td>終日運行</td><td class="c">–</td><td class="r muted">0%</td></tr>
+</tbody>
+</table>
+<p class="small">予測しているのは「朝（始発〜10:30）にロープウェーが動くか」です。判定は前日19時の予測で、運休確率50%以上を「運休」の予測として数えます。点検・故障による運休は予測できないので判定から外します。「その日の運行」は朝以降も含めた一日の結果で、途中から運休した日は止まった時刻を添えています（判定には使いません）。
+トップページの記号は、運休確率20%以下＝◎（運休の可能性は低いでしょう）、21〜80%＝△（微妙なところです）、81%以上＝×（運休になりそう）。</p>
+
+<h3>予測のしくみ</h3>
+<p class="small">
+朝（始発〜10:30）にロープウェーが動くかを予測しています。山頂公園駅付近の上空（850hPa、標高約1,500m）の9〜12時の最大風速と、
+そのときの風向が南〜西南西（索道に対して横風になる向き）かどうかから、ロジスティック回帰で運休の確率を出しています。
+索道は西北西〜東南東に架かっていて、冬に多い西北西の風には強い一方、南寄りの横風では弱めの風でも運休になることがあります。
+1・4・7・10・13・16・19・22時に最新の予報で計算し直し、13時からは翌日の予測に切り替えます。
+学習には、過去に朝の運行・運休がわかっている日（2023年以降、約60日）を使っています。件数が少ないため、確率は目安です。
+予測はいつも、予測する日より前のデータだけで学習したモデルで出しています。2026年12月21日以前の予測は、保存していた予報を使って後から同じ方法で計算したものです。
+</p>
+
+<h3>データの出典</h3>
+<p class="small">
+気象予報: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>（CC BY 4.0、気象庁 MSM/GSM モデル）<br>
+気象観測: 気象庁（アメダス・過去の気象データ）<br>
+運行状況: 運行会社のウェブサイトの表示を個人で集計したもの
+</p>
+<p class="small">個人による非公式の予測です。運行会社とは関係ありません。最終更新: 2026-12-21 15:08（日本時間）</p>
+</main>
+<div id="tip"></div>
+<script>
+const tip = document.getElementById('tip');
+document.querySelectorAll('[data-tip]').forEach(el => {
+  el.addEventListener('mouseenter', () => { tip.textContent = el.dataset.tip; tip.style.display = 'block'; });
+  el.addEventListener('mousemove', e => { tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; });
+  el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+});
+</script>
+</body>
+</html>
