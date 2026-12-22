@@ -5,53 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>八甲田ロープウェー 運休予測（非公式）</title>
 <style>
-:root { --bg:#ffffff; --fg:#191919; --sub:#666666; --line:#e4e4e4; --accent:#257de0; --card:#f6f7f9; }
+/* デジタル庁デザインシステムを参考にした値:
+   本文16px・行間1.7・字間0.02em、補足も16px（色で区別）、余白は8pxの倍数（8/16/24/40/64）、
+   文字のコントラスト4.5:1以上・区切り線3:1以上、リンクは下線つき、フォーカスは黄＋黒の二重枠 */
+:root { --bg:#ffffff; --fg:#1a1a1a; --sub:#595959; --line:#949494; --grid:#d9d9d9; --accent:#1a5fb4;
+        --card:#f2f2f2; --good:#1b7a3d; --warn:#9c4f00; --bad:#c0272d;
+        --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg:#191919; --fg:#efefef; --sub:#9c9c9c; --line:#333333; --accent:#338ced; --card:#222428; } }
+  :root { --bg:#121212; --fg:#f2f2f2; --sub:#b3b3b3; --line:#7a7a7a; --grid:#3a3a3a; --accent:#7ab0ff;
+          --card:#1e1e1e; --good:#5fd38a; --warn:#f2b04c; --bad:#ff8a80; } }
 * { box-sizing:border-box }
-body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif }
-main { max-width:760px; margin:0 auto; padding:20px 16px 48px }
-h1 { font-size:1.3rem; margin:.2em 0 }
-h3 { font-size:1rem; margin:2em 0 .5em }
-a { color:var(--accent) }
-.small { font-size:.8rem; color:var(--sub) }
+body { margin:0; background:var(--bg); color:var(--fg);
+       font:16px/1.7 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;
+       letter-spacing:.02em }
+main { max-width:720px; margin:0 auto; padding:var(--s3) var(--s2) var(--s5) }
+h1 { font-size:24px; line-height:1.5; margin:0 0 var(--s2) }
+h2, h3 { font-size:20px; line-height:1.5; margin:var(--s4) 0 var(--s2) }
+p { margin:0 0 var(--s2) }
+a { color:var(--accent); text-decoration:underline; text-underline-offset:.15em }
+a:focus-visible, [tabindex]:focus-visible { outline:2px solid #000; outline-offset:2px; box-shadow:0 0 0 4px #ffd43b; border-radius:2px }
+.small, .note { font-size:16px; color:var(--sub) }
 .muted { color:var(--sub) }
-.hero { text-align:center; padding:8vh 0 4vh }
-.traj-box { margin:0 0 6vh }
-.traj { fill:none; stroke:var(--accent); stroke-width:2 }
-.hero .date { font-size:1.2rem; margin:0; color:var(--sub) }
-.hero .num { font-size:5rem; font-weight:700; line-height:1.1; margin:.1em 0; font-variant-numeric:tabular-nums }
-.hero .verdict { font-size:1.4rem; margin:.2em 0 }
-.hero .mark { font-size:1.6rem; margin-right:.3em }
-footer { text-align:center }
-svg { width:100%; height:auto; display:block }
-.grid { stroke:var(--line); stroke-width:1 } .grid.mid { stroke-dasharray:4 4; stroke:var(--sub) }
-.axis { fill:var(--sub); font-size:11px }
+.hero { text-align:center; padding:var(--s5) 0 var(--s4) }
+.hero .date { font-size:20px; line-height:1.5; margin:0 0 var(--s1); color:var(--fg) }
+.hero .num { font-size:96px; font-weight:700; line-height:1.1; margin:0 0 var(--s2); font-variant-numeric:tabular-nums; letter-spacing:0 }
+.hero .verdict { font-size:24px; line-height:1.5; font-weight:700; margin:0 }
+.hero .mark { font-size:28px; margin-right:var(--s1) }
+.v-good { color:var(--good) } .v-warn { color:var(--warn) } .v-bad { color:var(--bad) }
+.traj-box { margin:0 0 var(--s4) }
+.traj-box h3 { margin-top:0 }
+footer { text-align:center; border-top:1px solid var(--line); padding-top:var(--s3); margin-top:var(--s4) }
+footer p { margin:0 0 var(--s1) }
+svg { width:100%; max-width:480px; height:auto; display:block }
+.grid { stroke:var(--grid); stroke-width:1 } .grid.mid { stroke-dasharray:5 5; stroke:var(--line) }
+.axis { fill:var(--sub); font-size:19px; letter-spacing:0 }
+.traj { fill:none; stroke:var(--accent); stroke-width:3 }
 .dot-sus { fill:var(--accent); stroke:var(--bg); stroke-width:2 }
-.dot-op { fill:var(--bg); stroke:var(--accent); stroke-width:2 }
-.dot-na { fill:var(--bg); stroke:var(--sub); stroke-width:2; stroke-dasharray:2 2 }
+.dot-op { fill:var(--bg); stroke:var(--accent); stroke-width:3 }
+.dot-na { fill:var(--bg); stroke:var(--sub); stroke-width:2; stroke-dasharray:3 3 }
 .hit { fill:transparent }
-.key { font-size:.8rem; color:var(--sub); display:flex; gap:16px; flex-wrap:wrap; margin:.3em 0 0 }
-.key i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:-1px; border:2px solid var(--accent) }
+.key { font-size:16px; color:var(--sub); display:flex; gap:var(--s1) var(--s3); flex-wrap:wrap; margin:var(--s1) 0 0 }
+.key i { display:inline-block; width:14px; height:14px; border-radius:50%; margin-right:var(--s1); vertical-align:-2px; border:3px solid var(--accent) }
 .key .k-sus { background:var(--accent) } .key .k-na { border-color:var(--sub); border-style:dashed }
-#tip { position:fixed; pointer-events:none; background:var(--fg); color:var(--bg); font-size:.8rem; padding:4px 8px; border-radius:6px; display:none }
-table { width:100%; border-collapse:collapse; font-size:.9rem; font-variant-numeric:tabular-nums }
-th, td { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left }
-th { color:var(--sub); font-weight:600; font-size:.8rem }
+#tip { position:fixed; pointer-events:none; background:var(--fg); color:var(--bg); font-size:16px; padding:var(--s1) var(--s2); border-radius:4px; display:none }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums }
+th, td { border-bottom:1px solid var(--line); padding:var(--s1); text-align:left; line-height:1.3; vertical-align:top }
+th { color:var(--sub); font-weight:700; border-bottom-width:2px }
 td.r, th.r { text-align:right } td.c, th.c { text-align:center }
-td.sus { font-weight:600 }
+td.sus { font-weight:700 }
+table.past td, table.past th { padding:6px var(--s1) }
+table.past td.d, table.past th { white-space:nowrap }
+table.past td.c { font-size:18px }
 </style>
 </head>
 <body>
 <main>
 <h1>八甲田ロープウェー 運休予測</h1>
 <section class="hero">
-<p class="date">12/23（水）朝の運休確率</p><p class="num">16%</p><p class="verdict"><span class="mark">◎</span>運休の可能性は低いでしょう</p>
+<p class="date">12/23（水）朝の運休確率</p><p class="num">16%</p><p class="verdict v-good"><span class="mark">◎</span>運休の可能性は低いでしょう</p>
 </section>
-<section class="traj-box"><h3>予測の移り変わり</h3><svg viewBox="0 0 640 200" role="img" aria-label="予測の移り変わり"><line x1="40" x2="628" y1="170.0" y2="170.0" class="grid"/><text x="34" y="174.0" class="axis" text-anchor="end">0%</text><line x1="40" x2="628" y1="138.4" y2="138.4" class="grid mid"/><text x="34" y="142.4" class="axis" text-anchor="end">20%</text><line x1="40" x2="628" y1="43.6" y2="43.6" class="grid mid"/><text x="34" y="47.6" class="axis" text-anchor="end">80%</text><line x1="40" x2="628" y1="12.0" y2="12.0" class="grid"/><text x="34" y="16.0" class="axis" text-anchor="end">100%</text><text x="40.0" y="192" class="axis" text-anchor="middle">22日13時</text><text x="208.0" y="192" class="axis" text-anchor="middle">22日19時</text><text x="376.0" y="192" class="axis" text-anchor="middle">23日1時</text><text x="544.0" y="192" class="axis" text-anchor="middle">23日7時</text><polyline points="42.3,145.0" class="traj"/><circle cx="42.3" cy="145.0" r="4" class="dot-sus" data-tip="12/22 13:05 の予報: 16%"/><circle cx="42.3" cy="145.0" r="11" class="hit" data-tip="12/22 13:05 の予報: 16%"/></svg><p class="small">3時間ごとに最新の予報で計算し直しています。点線は記号の区切り（20%・80%）。</p></section>
+<section class="traj-box"><h3>予測の移り変わり</h3><svg viewBox="0 0 480 250" role="img" aria-label="予測の移り変わり"><line x1="60" x2="466" y1="206.0" y2="206.0" class="grid"/><text x="52" y="212.0" class="axis" text-anchor="end">0%</text><line x1="60" x2="466" y1="168.0" y2="168.0" class="grid mid"/><text x="52" y="174.0" class="axis" text-anchor="end">20%</text><line x1="60" x2="466" y1="54.0" y2="54.0" class="grid mid"/><text x="52" y="60.0" class="axis" text-anchor="end">80%</text><line x1="60" x2="466" y1="16.0" y2="16.0" class="grid"/><text x="52" y="22.0" class="axis" text-anchor="end">100%</text><text x="60.0" y="238" class="axis" text-anchor="middle">22日13時</text><text x="176.0" y="238" class="axis" text-anchor="middle">19時</text><text x="292.0" y="238" class="axis" text-anchor="middle">23日1時</text><text x="408.0" y="238" class="axis" text-anchor="middle">7時</text><polyline points="61.6,175.9" class="traj"/><circle cx="61.6" cy="175.9" r="6" class="dot-sus" data-tip="12/22 13:05 の予報: 16%"/><circle cx="61.6" cy="175.9" r="16" class="hit" data-tip="12/22 13:05 の予報: 16%"/></svg><p class="small">3時間ごとに最新の予報で計算し直しています。点線は記号の区切り（20%・80%）。</p></section>
 <footer class="small">
 <p><a href="results.html">過去の予測結果と予測のしくみ</a></p>
-<p>個人による非公式の予測です。運行会社とは関係ありません。<br>最終更新: 2026-12-22 13:05（日本時間）</p>
+<p>個人による非公式の予測です。運行会社とは関係ありません。<br>最終更新: 2026-12-22 13:22（日本時間）</p>
 </footer>
 </main>
 </body>
