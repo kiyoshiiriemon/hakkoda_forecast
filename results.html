@@ -32,8 +32,17 @@ a:focus-visible, [tabindex]:focus-visible { outline:2px solid #000; outline-offs
 .hero .verdict { font-size:24px; line-height:1.5; font-weight:700; margin:0 }
 .hero .mark { font-size:28px; margin-right:var(--s1) }
 .v-good { color:var(--good) } .v-warn { color:var(--warn) } .v-bad { color:var(--bad) }
-.traj-box { margin:0 0 var(--s4) }
-.traj-box h3 { margin-top:0 }
+.inputs, .traj-box, .week { margin:0 0 var(--s4) }
+.traj-box h3, .week h3 { margin-top:0 }
+.week .small { margin-top:var(--s1) }
+.strip { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,1fr);
+         border-top:2px solid var(--line); border-bottom:1px solid var(--line) }
+.strip li { text-align:center; padding:0 0 var(--s1); line-height:1.4; letter-spacing:0; font-variant-numeric:tabular-nums }
+.strip li + li { border-left:1px solid var(--grid) }
+.strip span { display:block }
+.strip .dt { font-size:18px; font-weight:700; background:var(--card); padding:var(--s1) 0; margin-bottom:var(--s1); white-space:nowrap }
+.strip .mk { font-size:28px; font-weight:700 }
+@media (max-width:374px) { .strip .dt { font-size:16px; letter-spacing:-.04em } }
 footer { text-align:center; border-top:1px solid var(--line); padding-top:var(--s3); margin-top:var(--s4) }
 footer p { margin:0 0 var(--s1) }
 svg { width:100%; max-width:480px; height:auto; display:block }
@@ -97,6 +106,7 @@ table.past td.c { font-size:18px }
 そのときの風向が南〜西南西（索道に対して横風になる向き）かどうかから、ロジスティック回帰で運休の確率を出しています。
 索道は西北西〜東南東に架かっていて、冬に多い西北西の風には強い一方、南寄りの横風では弱めの風でも運休になることがあります。
 1・4・7・10・13・16・19・22時に最新の予報で計算し直し、13時からは翌日の予測に切り替えます。
+トップページの「この先6日間」も同じモデルと最新の予報で計算しています。先の日ほど予想は不確実になります。上の成績には含めていません。
 学習には、過去に朝の運行・運休がわかっている日（2023年以降、約60日）を使っています。件数が少ないため、確率は目安です。
 予測はいつも、予測する日より前のデータだけで学習したモデルで出しています。2026年12月21日以前の予測は、保存していた予報を使って後から同じ方法で計算したものです。
 </p>
@@ -107,7 +117,7 @@ table.past td.c { font-size:18px }
 気象観測: 気象庁（アメダス・過去の気象データ）<br>
 運行状況: 運行会社のウェブサイトの表示を個人で集計したもの
 </p>
-<p class="small">個人による非公式の予測です。運行会社とは関係ありません。最終更新: 2026-12-26 19:05（日本時間）</p>
+<p class="small">個人による非公式の予測です。運行会社とは関係ありません。最終更新: 2026-12-26 21:26（日本時間）</p>
 </main>
 <div id="tip"></div>
 <script>
